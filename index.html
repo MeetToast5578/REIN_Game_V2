@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REIN: Lake of Souls</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="640" height="360" aria-label="Game view"></canvas>
+
+  <div id="hud" hidden>
+    <div class="bar" id="hp"><i></i><span>Health</span></div>
+    <div class="bar" id="rein"><i></i><span>Rein</span></div>
+    <p id="wave"></p>
+    <p id="taken"></p>
+    <div class="bar" id="boss" hidden><i></i><span></span></div>
+  </div>
+  <p id="banner" role="status"></p>
+  <p id="speech" role="status"></p>
+
+  <section id="shards" hidden>
+    <h2>Take a shard of the Elf King</h2>
+    <div id="offer">
+      <button><b></b><span></span><kbd>1</kbd></button>
+      <button><b></b><span></span><kbd>2</kbd></button>
+      <button><b></b><span></span><kbd>3</kbd></button>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h1>REIN</h1>
+    <p id="message">Merinious has come to the Lake of Souls. What lives here was elven once.</p>
+    <dl>
+      <dt>WASD / arrows</dt><dd>Move</dd>
+      <dt>Mouse, hold</dt><dd>Shoot light (or hold J to aim at the nearest)</dd>
+      <dt>Shift</dt><dd>Dash</dd>
+      <dt>Space</dt><dd>Release your Rein</dd>
+      <dt>P / Esc, M</dt><dd>Pause, sound on/off</dd>
+    </dl>
+    <p>Collected souls fill your Rein. Hold it and your light hits harder, but every wound spills some. Release it to strike everything near you and heal.</p>
+    <button id="play" disabled>Loading</button>
+  </section>
+</main>
+<script src="sim.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
