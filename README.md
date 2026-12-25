@@ -30,4 +30,5 @@ The drowned shamans mend the others, so take them out first. Your best run is re
 - `main.js`: drawing, input and menus
 - `sound.js`: sound effects, made in code (no audio files)
 - `test.js`: plays the game without a browser; run `node test.js`
+- `tools/`: helpers for development, not needed to play (difficulty check and art packer)
 - `assets/`: pixel art made with [PixelLab](https://pixellab.ai)

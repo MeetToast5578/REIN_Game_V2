@@ -34,6 +34,10 @@ game.enemies = []; game.queue = []; game.wave = 8; game.pause = 0.1;
 | `index.html`, `style.css` | HUD, menus and panels, as HTML on top of the canvas |
 | `test.js` | Rule tests and a simple bot |
 | `assets/` | Art |
+| `tools/balance.js` | Simulated players, to measure difficulty |
+| `tools/pack.py` | Turns PixelLab downloads into the pictures in `assets/` |
+
+The game itself needs nothing from `tools/`.
 
 The scripts are ordinary `<script>` tags that share global names, loaded in the order `sim.js`, `sound.js`, `main.js`.
 Don't turn them into ES modules: browsers block modules on `file://`, and double-clicking `index.html` would stop working.
@@ -83,7 +87,8 @@ Health grows by 9% of the base value with every wave after the first. Enemies ar
 
 ## Balance
 
-Tuned with simulated players of three skill levels, 25 runs each. Last measurement:
+Tuned with simulated players of three skill levels, 25 runs each. Run `node tools/balance.js` after changing any numbers (about half a minute).
+The players are random, so expect a few wins more or less each time. Measurement when the game was finished:
 
 | Simulated player | Wins | Where it lost |
 |---|---|---|
@@ -110,6 +115,9 @@ Made with [PixelLab](https://pixellab.ai) in 40 generations.
 - West is east mirrored in code.
 - Feet are 4 pixels above the bottom of each cell, centred horizontally.
 - Cell size is worked out from the picture, so sheets may differ in size.
+
+`tools/pack.py` makes these sheets from raw PixelLab downloads (needs Python with Pillow). Put the downloads in a folder, named after the asset, and run `python tools/pack.py <folder>`.
+The top of the script explains the names. It only does the packing: generating and downloading happen in PixelLab. The raw downloads of the current art are not in the repo.
 
 **`tiles.png`** is 16 tiles of 32x32 in a row. A tile's position is the sum of its land corners: north-west 8, north-east 4, south-west 2, south-east 1.
 
